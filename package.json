@@ -1,0 +1,20 @@
+{
+  "name": "gate-os-2027",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n SHARED,SERVER,CLIENT -c yellow,cyan,green \"npm run build --workspace=@gate-os/shared -- --watch\" \"npm run dev --workspace=@gate-os/server\" \"npm run dev --workspace=@gate-os/client\"",
+    "build": "npm run build --workspace=@gate-os/shared && npm run build --workspace=@gate-os/server && npm run build --workspace=@gate-os/client",
+    "test": "npm test --workspace=@gate-os/shared && npm test --workspace=@gate-os/server && npm test --workspace=@gate-os/client",
+    "seed": "npm run seed --workspace=@gate-os/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}
